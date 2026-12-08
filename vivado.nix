@@ -1,6 +1,8 @@
 # The Vivado tools in bin/, each run inside an FHS environment.
 {
   buildFHSEnv,
+  dejavu_fonts,
+  makeFontsConf,
   runCommand,
   writeShellScript,
   unwrapped,
@@ -37,6 +39,9 @@ let
       # The ld.so.cache lists libraries by soname only, so it misses e.g.
       # libtinfo.so.5, a symlink to libncursesw.so.5.
       export LD_LIBRARY_PATH=/usr/lib
+      # The host's font configuration lists font directories that are not
+      # visible in here; without fonts, the GUI fails to start.
+      export FONTCONFIG_FILE=${makeFontsConf { fontDirectories = [ dejavu_fonts ]; }}
     '';
     # Our own os-release instead of the host's: AMD's scripts read it, and on
     # e.g. Debian the host's is a relative link that is broken in here. Any ID
