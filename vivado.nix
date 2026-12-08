@@ -38,6 +38,13 @@ let
       # libtinfo.so.5, a symlink to libncursesw.so.5.
       export LD_LIBRARY_PATH=/usr/lib
     '';
+    # Our own os-release instead of the host's: AMD's scripts read it, and on
+    # e.g. Debian the host's is a relative link that is broken in here. Any ID
+    # but rhel, suse or ubuntu keeps their default library setup.
+    extraBuildCommands = ''
+      printf '%s\n' NAME=NixOS ID=nixos 'PRETTY_NAME="NixOS (Vivado FHS environment)"' \
+        >$out/etc/os-release
+    '';
     runScript = "env";
   };
 
